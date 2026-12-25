@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt update && sudo apt install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+      - run: sed -i 's/io_bank0_hw/iobank0_hw/g' src/*.cpp src/*.h
       - run: CMAKE_POLICY_VERSION_MINIMUM=3.5 ./build.sh
       - uses: actions/upload-artifact@v4
         with:
