@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt update && sudo apt install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
-      - run: ./build.sh
+      - run: CMAKE_POLICY_VERSION_MINIMUM=3.5 ./build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: picorvd-uf2
